@@ -90,16 +90,16 @@ The file is the same in the git checkout and inside `DHIS2.40.zip`:
 
    | Constant | Placeholder | Replace with |
    | --- | --- | --- |
-   | `SECRET_KEY` | `<YOUR_AES_KEY_16B>` | The AES key from the frontend registry. 16, 24, or 32 characters. |
-   | `INIT_VECTOR` | `<YOUR_AES_IV_16CH>` | The AES IV from the frontend registry. Exactly 16 characters. |
+   | `SECRET_KEY` | `YOUR_AES_KEY_16B` | The AES key from the frontend registry. 16, 24, or 32 characters. |
+   | `INIT_VECTOR` | `YOUR_AES_IV_16CH` | The AES IV from the frontend registry. Exactly 16 characters. |
 
    ```java
-   private static final String SECRET_KEY = "<your key>"; // 16, 24, or 32 characters
-   private static final String INIT_VECTOR = "<your iv>";  // 16 characters
+   private static final String SECRET_KEY = "your key"; // 16, 24, or 32 characters
+   private static final String INIT_VECTOR = "your iv";  // 16 characters
    ```
 
 3. Use the same key and the same IV as the frontend registry. If they differ, the frontend cannot decrypt backend responses and login fails.
-4. Keep the angle brackets out of the final values. `<YOUR_AES_KEY_16B>` and `<YOUR_AES_IV_16CH>` are placeholders only.
+4. Replace the placeholder text itself. `YOUR_AES_KEY_16B` and `YOUR_AES_IV_16CH` are not real secrets. Do not leave them in the file, and do not wrap the real key or IV in angle brackets.
 5. Do this before **Option B: build from source**. A build done with the placeholders still in the file bakes them into `dhis-dure`. The prebuilt `service.zip` does not pick up this edit.
 
    After you set or change the key or IV, build the `dhis-dure` JAR and replace it in your service `WEB-INF/lib` folder:
@@ -224,4 +224,4 @@ For FHIR changes, copy these JARs from the `service.zip` on the latest release i
 | 404 at `/service` | The app was deployed under a different name; it must be `webapps/service` or `service.war` |
 | Tomcat fails with `javax.servlet` errors | You are on Tomcat 10+; use Tomcat 9 |
 | Frontend login fails but `/api/me` works | `dure.encryption.key` / `iv` do not match the frontend values |
-| Login fails after a source build, or encrypted calls return garbage | `SECRET_KEY` / `INIT_VECTOR` in `EncryptionUtil.java` are still `<YOUR_AES_KEY_16B>` / `<YOUR_AES_IV_16CH>`, or they do not match the frontend registry. Replace them, build the `dhis-dure` JAR, copy it into `webapps/service/WEB-INF/lib/`, and restart Tomcat. |
+| Login fails after a source build, or encrypted calls return garbage | `SECRET_KEY` / `INIT_VECTOR` in `EncryptionUtil.java` are still `YOUR_AES_KEY_16B` / `YOUR_AES_IV_16CH`, or they do not match the frontend registry. Replace them, build the `dhis-dure` JAR, copy it into `webapps/service/WEB-INF/lib/`, and restart Tomcat. |
